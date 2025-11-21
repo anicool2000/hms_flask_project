@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Manage Doctors - HMS{% endblock %}
+
+{% block content %}
+  <h2>Manage Doctors</h2>
+
+  <section>
+    <h3>{{ 'Edit Doctor' if editing else 'Create Doctor' }}</h3>
+    <form method="post" action="{{ url_for('admin.edit_doctor', id=editing.id) if editing else url_for('admin.manage_doctors') }}">
+      <label for="full_name">Full Name</label>
+      <input id="full_name" name="full_name" required value="{{ editing.full_name if editing else '' }}">
+
+      <label for="email">Email</label>
+      <input id="email" name="email" value="{{ editing.email if editing else '' }}">
+
+      <label for="specialty_id">Specialty</label>
+      <select id="specialty_id" name="specialty_id">
+        <option value="">--None--</option>
+        {% for s in specialties %}
+          {% set selected = 'selected' if editing and editing.specialty_id == s.id else '' %}
+          <option value="{{ s.id }}" {{ selected }}>{{ s.name }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">{{ 'Update' if editing else 'Create' }}</button>
+      {% if editing %}
+        <a href="{{ url_for('admin.manage_doctors') }}">Cancel</a>
+      {% endif %}
+    </form>
+  </section>
+
+  <section>
+    <h3>Existing Doctors</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Name</th><th>Email</th><th>Specialty</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in doctors %}
+          <tr>
+            <td>{{ d.id }}</td>
+            <td>{{ d.full_name }}</td>
+            <td>{{ d.email }}</td>
+            <td>{{ d.specialty_name or 'N/A' }}</td>
+            <td>
+              <a href="{{ url_for('admin.edit_doctor', id=d.id) }}">Edit</a>
+              <form method="post" action="{{ url_for('admin.delete_doctor', id=d.id) }}" style="display:inline">
+                <button type="submit" onclick="return confirm('Delete doctor?');">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5">No doctors defined.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

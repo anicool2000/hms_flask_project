@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Manage Schedules - HMS{% endblock %}
+
+{% block content %}
+  <h2>Manage Session Schedules</h2>
+
+  <section>
+    <h3>Create Schedule Session</h3>
+    <form method="post">
+      <label for="doctor_id">Doctor</label>
+      <select id="doctor_id" name="doctor_id" required>
+        <option value="">--select--</option>
+        {% for d in doctors %}
+          <option value="{{ d.id }}">{{ d.full_name }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="sched_date">Date</label>
+      <input type="date" id="sched_date" name="sched_date" required>
+
+      <label for="start_time">Start Time</label>
+      <input type="time" id="start_time" name="start_time" required>
+
+      <label for="end_time">End Time</label>
+      <input type="time" id="end_time" name="end_time" required>
+
+      <label for="room">Room</label>
+      <input id="room" name="room">
+
+      <label for="max_slots">Max Slots</label>
+      <input type="number" id="max_slots" name="max_slots" min="1" value="5" required>
+
+      <button type="submit">Create</button>
+    </form>
+  </section>
+
+  <section>
+    <h3>Existing Sessions</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Date</th><th>Time</th><th>Doctor</th>
+          <th>Room</th><th>Slots (remaining / max)</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in schedules %}
+          <tr>
+            <td>{{ s.scheduleid }}</td>
+            <td>{{ s.sched_date }}</td>
+            <td>{{ s.start_time }} - {{ s.end_time }}</td>
+            <td>{{ s.doctor_name }}</td>
+            <td>{{ s.room }}</td>
+            <td>{{ s.remaining_slots }} / {{ s.max_slots }}</td>
+            <td>
+              <form method="post" action="{{ url_for('admin.delete_schedule', scheduleid=s.scheduleid) }}" style="display:inline">
+                <button type="submit" onclick="return confirm('Delete this schedule?');">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7">No schedules defined.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
