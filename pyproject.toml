@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flask-hms-xml"
+version = "0.1.0"
+description = "Hospital Management System with XML integration (Flask + SQLite)"
+requires-python = ">=3.9"
+dependencies = [
+  "flask",
+  "click",
+  "werkzeug",
+  "pytest"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
