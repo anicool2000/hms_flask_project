@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}My Appointments - HMS{% endblock %}
+
+{% block content %}
+  <h2>My Appointments</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Date</th><th>Time</th><th>Doctor</th>
+        <th>Room</th><th>Status</th><th>Appt #</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in appointments %}
+        <tr>
+          <td>{{ a.appoid }}</td>
+          <td>{{ a.sched_date }}</td>
+          <td>{{ a.start_time }} - {{ a.end_time }}</td>
+          <td>{{ a.doctor_name }}</td>
+          <td>{{ a.room }}</td>
+          <td>{{ a.status }}</td>
+          <td>{{ a.apponum }}</td>
+          <td>
+            {% if a.status != 'Cancelled' %}
+              <form method="post" action="{{ url_for('patient.cancel_appointment', appoid=a.appoid) }}">
+                <button type="submit" onclick="return confirm('Cancel this appointment?');">Cancel</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8">You have no appointments.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
