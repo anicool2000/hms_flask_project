@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My Schedule - HMS{% endblock %}
+
+{% block content %}
+  <h2>My Schedule</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Date</th><th>Time</th><th>Room</th>
+        <th>Booked</th><th>Remaining</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in schedules %}
+        <tr>
+          <td>{{ s.scheduleid }}</td>
+          <td>{{ s.sched_date }}</td>
+          <td>{{ s.start_time }} - {{ s.end_time }}</td>
+          <td>{{ s.room }}</td>
+          <td>{{ s.booked }}</td>
+          <td>{{ s.remaining_slots }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">No sessions scheduled.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

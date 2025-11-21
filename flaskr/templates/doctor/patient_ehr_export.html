@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}EHR Export & Lab XML Import - HMS{% endblock %}
+
+{% block content %}
+  <h2>Patient EHR Export & Lab XML Import</h2>
+
+  <section>
+    <h3>Export EHR as XML</h3>
+    <form method="post">
+      <label for="export_patient_id">Patient</label>
+      <select id="export_patient_id" name="export_patient_id" required>
+        <option value="">--select--</option>
+        {% for p in patients %}
+          <option value="{{ p.id }}">{{ p.full_name }} (ID {{ p.id }})</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Download XML</button>
+    </form>
+  </section>
+
+  <section>
+    <h3>Import Lab Results from XML</h3>
+    <p>Expected format: <code>&lt;LabResults patient_id="1"&gt;...&lt;/LabResults&gt;</code>.</p>
+    <form method="post" enctype="multipart/form-data">
+      <input type="file" name="lab_xml" accept=".xml" required>
+      <button type="submit">Upload &amp; Import</button>
+    </form>
+  </section>
+{% endblock %}
