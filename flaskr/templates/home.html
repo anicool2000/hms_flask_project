@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Home - HMS{% endblock %}
+
+{% block content %}
+  <h2>Welcome to the Hospital Management System</h2>
+
+  {% if g.user %}
+    {% if g.user.usertype == 'a' %}
+      <p>You are logged in as <strong>Admin/Manager</strong>. Use the navigation bar to manage doctors, schedules, and view analytics.</p>
+    {% elif g.user.usertype == 'd' %}
+      <p>You are logged in as <strong>Doctor</strong>. Use the navigation to see your schedule and work with XML EHR data.</p>
+    {% elif g.user.usertype == 'p' %}
+      <p>You are logged in as <strong>Patient</strong>. You can book appointments and view your upcoming visits.</p>
+    {% endif %}
+  {% else %}
+    <p>Please <a href="{{ url_for('auth.login') }}">log in</a> or <a href="{{ url_for('auth.register') }}">register</a>.</p>
+  {% endif %}
+{% endblock %}

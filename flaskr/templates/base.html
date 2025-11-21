@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}HMS{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header>
+    <h1>Hospital Management System</h1>
+    <nav>
+      {% if g.user %}
+        <span class="nav-user">Logged in as {{ g.user.username }} ({{ g.user.usertype }})</span>
+        <a href="{{ url_for('index') }}">Home</a>
+        {% if g.user.usertype == 'a' %}
+          <a href="{{ url_for('admin.dashboard') }}">Admin Dashboard</a>
+          <a href="{{ url_for('admin.manage_doctors') }}">Doctors</a>
+          <a href="{{ url_for('admin.manage_schedules') }}">Schedules</a>
+        {% elif g.user.usertype == 'd' %}
+          <a href="{{ url_for('doctor.schedule_view') }}">My Schedule</a>
+          <a href="{{ url_for('doctor.patient_ehr_export') }}">EHR / Lab XML</a>
+        {% elif g.user.usertype == 'p' %}
+          <a href="{{ url_for('patient.appointment_form') }}">Book Appointment</a>
+          <a href="{{ url_for('patient.my_appointments') }}">My Appointments</a>
+        {% endif %}
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a href="{{ url_for('auth.register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for m in messages %}
+            <li>{{ m }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <small>&copy; HMS Flask Project</small>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

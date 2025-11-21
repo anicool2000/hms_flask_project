@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Register - HMS{% endblock %}
+
+{% block content %}
+  <h2>Register</h2>
+  <form method="post">
+    <label for="username">Username</label>
+    <input name="username" id="username" required>
+
+    <label for="password">Password</label>
+    <input name="password" id="password" type="password" required>
+
+    <label for="full_name">Full Name</label>
+    <input name="full_name" id="full_name" required>
+
+    <label for="usertype">Role</label>
+    <select name="usertype" id="usertype">
+      <option value="p">Patient</option>
+      <option value="d">Doctor</option>
+      <option value="a">Admin</option>
+    </select>
+
+    <button type="submit">Register</button>
+  </form>
+{% endblock %}
